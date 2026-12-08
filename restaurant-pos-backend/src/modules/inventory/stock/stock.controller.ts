@@ -3,7 +3,7 @@ import { CurrentUser } from '../../../common/decorators/current-user.decorator.j
 import { Permissions } from '../../../common/decorators/permissions.decorator.js';
 import type { AuthenticatedUser } from '../../../common/interfaces/authenticated-user.interface.js';
 import { StockService } from './stock.service.js';
-import type {
+import {
   AdjustStockDto,
   TransferStockDto,
   ListStockQueryDto,

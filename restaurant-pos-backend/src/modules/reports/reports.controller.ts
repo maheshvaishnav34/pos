@@ -4,8 +4,8 @@ import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
 import { Permissions } from '../../common/decorators/permissions.decorator.js';
 import type { AuthenticatedUser } from '../../common/interfaces/authenticated-user.interface.js';
 import { CustomerReportService } from './customers/customer-report.service.js';
-import type { RequestReportExportDto } from './dto/report-export.dto.js';
-import type {
+import { RequestReportExportDto } from './dto/report-export.dto.js';
+import {
   AuditLogReportQueryDto,
   DateRangeQueryDto,
   HourlySalesQueryDto,

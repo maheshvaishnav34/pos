@@ -3,7 +3,7 @@ import { CurrentUser } from '../../../common/decorators/current-user.decorator.j
 import { Permissions } from '../../../common/decorators/permissions.decorator.js';
 import type { AuthenticatedUser } from '../../../common/interfaces/authenticated-user.interface.js';
 import { RecipesService } from './recipes.service.js';
-import type { SetRecipeDto } from '../dto/ingredient.dto.js';
+import { SetRecipeDto } from '../dto/ingredient.dto.js';
 
 @Controller('businesses/:businessId/ingredients/:menuItemId/recipe')
 export class RecipesController {

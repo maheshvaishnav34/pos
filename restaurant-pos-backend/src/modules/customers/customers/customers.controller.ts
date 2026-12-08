@@ -15,7 +15,7 @@ import { Permissions } from '../../../common/decorators/permissions.decorator.js
 import type { AuthenticatedUser } from '../../../common/interfaces/authenticated-user.interface.js';
 import type { RequestWithId } from '../../../common/interfaces/request-with-id.interface.js';
 import { extractRequestMetadata } from '../../../common/utils/request-meta.util.js';
-import type {
+import {
   CreateCustomerDto,
   ListCustomersQueryDto,
   UpdateCustomerConsentsDto,

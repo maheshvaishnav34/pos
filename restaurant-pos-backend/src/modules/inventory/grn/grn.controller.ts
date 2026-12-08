@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query } from 
 import { CurrentUser } from '../../../common/decorators/current-user.decorator.js';
 import { Permissions } from '../../../common/decorators/permissions.decorator.js';
 import type { AuthenticatedUser } from '../../../common/interfaces/authenticated-user.interface.js';
-import type { CreateGrnDto, ListGrnQueryDto } from '../dto/purchase-order.dto.js';
+import { CreateGrnDto, ListGrnQueryDto } from '../dto/purchase-order.dto.js';
 import { GrnService } from './grn.service.js';
 
 @Controller('outlets/:outletId/grn')

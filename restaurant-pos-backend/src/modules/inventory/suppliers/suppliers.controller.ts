@@ -12,7 +12,7 @@ import {
 import { CurrentUser } from '../../../common/decorators/current-user.decorator.js';
 import { Permissions } from '../../../common/decorators/permissions.decorator.js';
 import type { AuthenticatedUser } from '../../../common/interfaces/authenticated-user.interface.js';
-import type {
+import {
   CreateSupplierDto,
   ListSuppliersQueryDto,
   UpdateSupplierDto,
