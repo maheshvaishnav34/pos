@@ -16,7 +16,7 @@ import type { Business } from '@/types/business.types.js';
 import type { Outlet } from '@/types/outlet.types.js';
 import { useQuery } from '@tanstack/react-query';
 import { Building2, Store } from 'lucide-react';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 
 const ALL_VALUE = '__ALL__';
 
@@ -26,6 +26,8 @@ export function OutletBusinessSwitcher() {
   const selectedOutletId = useTenantStore((s) => s.selectedOutletId);
   const setSelectedBusinessId = useTenantStore((s) => s.setSelectedBusinessId);
   const setSelectedOutletId = useTenantStore((s) => s.setSelectedOutletId);
+  const userClearedBusinessRef = useRef(false);
+  const userClearedOutletRef = useRef(false);
 
   const canListBusinesses = hasPermission(user, PERMISSIONS.BUSINESSES_VIEW);
   const canListOutlets = hasPermission(user, PERMISSIONS.OUTLETS_VIEW);
@@ -91,6 +93,25 @@ export function OutletBusinessSwitcher() {
       }));
   }, [outletsQuery.data, user, selectedBusinessId]);
 
+  useEffect(() => {
+    if (!user || userClearedBusinessRef.current) return;
+    if (!selectedBusinessId && businessOptions.length > 0) {
+      setSelectedBusinessId(businessOptions[0]!.id);
+    }
+  }, [user, selectedBusinessId, businessOptions, setSelectedBusinessId]);
+
+  useEffect(() => {
+    if (!user || userClearedOutletRef.current) return;
+    if (!selectedOutletId && outletOptions.length > 0) {
+      const matching = selectedBusinessId
+        ? outletOptions.find((o) => o.businessId === selectedBusinessId)
+        : outletOptions[0];
+      if (matching) {
+        setSelectedOutletId(matching.id);
+      }
+    }
+  }, [user, selectedOutletId, selectedBusinessId, outletOptions, setSelectedOutletId]);
+
   if (!user) return null;
 
   return (
@@ -99,7 +120,16 @@ export function OutletBusinessSwitcher() {
         <Building2 className="hidden size-4 text-[var(--ink-muted)] sm:block" aria-hidden="true" />
         <Select
           value={selectedBusinessId ?? ALL_VALUE}
-          onValueChange={(value) => setSelectedBusinessId(value === ALL_VALUE ? null : value)}
+          onValueChange={(value) => {
+            if (value === ALL_VALUE) {
+              userClearedBusinessRef.current = true;
+              setSelectedBusinessId(null);
+            } else {
+              userClearedBusinessRef.current = false;
+              userClearedOutletRef.current = false;
+              setSelectedBusinessId(value);
+            }
+          }}
         >
           <SelectTrigger
             aria-label="Select business scope"
@@ -124,7 +154,15 @@ export function OutletBusinessSwitcher() {
         <Store className="hidden size-4 text-[var(--ink-muted)] sm:block" aria-hidden="true" />
         <Select
           value={selectedOutletId ?? ALL_VALUE}
-          onValueChange={(value) => setSelectedOutletId(value === ALL_VALUE ? null : value)}
+          onValueChange={(value) => {
+            if (value === ALL_VALUE) {
+              userClearedOutletRef.current = true;
+              setSelectedOutletId(null);
+            } else {
+              userClearedOutletRef.current = false;
+              setSelectedOutletId(value);
+            }
+          }}
         >
           <SelectTrigger aria-label="Select outlet scope" className="w-44 bg-[var(--surface-card)]">
             <SelectValue placeholder="All Outlets" />
