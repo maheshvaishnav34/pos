@@ -2,12 +2,12 @@ import { ConsoleLogger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import cookieParser from 'cookie-parser';
-import type { IncomingMessage, ServerResponse } from 'node:http';
 import helmet from 'helmet';
-import { AppModule } from '../src/app.module.js';
-import { createGlobalValidationPipe } from '../src/common/pipes/validation.pipe.js';
-import { appConfig, type AppConfig } from '../src/config/app.config.js';
-import { setupSwagger } from '../src/config/swagger.config.js';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import { AppModule } from './app.module.js';
+import { createGlobalValidationPipe } from './common/pipes/validation.pipe.js';
+import { appConfig, type AppConfig } from './config/app.config.js';
+import { setupSwagger } from './config/swagger.config.js';
 
 type ExpressHandler = (req: IncomingMessage, res: ServerResponse) => void;
 
