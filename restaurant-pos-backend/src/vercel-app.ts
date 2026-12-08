@@ -54,7 +54,11 @@ async function bootstrapServerlessHandler(): Promise<ExpressHandler> {
 
   app.setGlobalPrefix(cfg.apiPrefix);
   app.useGlobalPipes(createGlobalValidationPipe());
-  setupSwagger(app, cfg);
+  try {
+    setupSwagger(app, cfg);
+  } catch {
+    // swagger-ui-dist static assets may be omitted in serverless bundles
+  }
 
   await app.init();
   return app.getHttpAdapter().getInstance() as ExpressHandler;

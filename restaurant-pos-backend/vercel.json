@@ -3,6 +3,11 @@
   "version": 2,
   "installCommand": "npm install --include=dev",
   "buildCommand": "npm run build:vercel",
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "node_modules/swagger-ui-dist/**"
+    }
+  },
   "rewrites": [
     {
       "source": "/(.*)",
