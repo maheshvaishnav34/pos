@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build & PWA artifacts
+dist/
+dev-dist/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local runtime storage & DB state
+storage/
+.prisma/
+*.db
+*.sqlite
+
+# Logs & Test artifacts
+logs/
+*.log
+npm-debug.log*
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+.vite/
+
+# Generated Prisma Client
+**/src/generated/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

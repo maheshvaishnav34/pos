@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var storedScheme = localStorage.getItem('color-scheme');
+        var validScheme = storedScheme === 'light' || storedScheme === 'dark' ? storedScheme : 'light dark';
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute('content', validScheme);
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolvedDark = validScheme === 'dark' || (validScheme === 'light dark' && prefersDark);
+        document.documentElement.classList.toggle('dark', resolvedDark);
+      } catch (_err) {
+        // Fallback safely to OS default when site storage is restricted
+      }
+    </script>
+    <title>Restaurant POS Admin</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

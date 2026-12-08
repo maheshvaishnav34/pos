@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light dark;
+
+  --surface-canvas: light-dark(#f8fafc, #0b0f17);
+  --surface-card: light-dark(#ffffff, #131a26);
+  --surface-elevated: light-dark(#ffffff, #1a2333);
+  --surface-muted: light-dark(#f1f5f9, #1e293b);
+  --surface-sidebar: light-dark(#ffffff, #0f1622);
+
+  --ink-primary: light-dark(#0f172a, #f8fafc);
+  --ink-secondary: light-dark(#475569, #cbd5e1);
+  --ink-muted: light-dark(#64748b, #94a3b8);
+
+  --border-subtle: light-dark(#e2e8f0, #1e293b);
+  --border-strong: light-dark(#cbd5e1, #334155);
+
+  --brand-primary: light-dark(#d92b3a, #f43f5e);
+  --brand-primary-hover: light-dark(#be1e2d, #e11d48);
+  --brand-primary-soft: light-dark(#fef2f2, rgba(244, 63, 94, 0.16));
+  --brand-primary-ink: #ffffff;
+
+  --status-success: light-dark(#15803d, #4ade80);
+  --status-success-bg: light-dark(#dcfce7, rgba(22, 163, 74, 0.18));
+  --status-warning: light-dark(#b45309, #fbbf24);
+  --status-warning-bg: light-dark(#fef3c7, rgba(217, 119, 6, 0.18));
+  --status-danger: light-dark(#b91c1c, #f87171);
+  --status-danger-bg: light-dark(#fee2e2, rgba(220, 38, 38, 0.18));
+  --status-info: light-dark(#1d4ed8, #60a5fa);
+  --status-info-bg: light-dark(#dbeafe, rgba(37, 99, 235, 0.18));
+
+  accent-color: var(--brand-primary);
+  scrollbar-color: light-dark(#94a3b8, #475569) transparent;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family:
+      'Inter',
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Native top-layer modal scroll containment (modern-web-guidance: dialog) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgb(15 23 42 / 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  inset-inline-start: -9999px;
+  inset-block-start: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--brand-primary);
+  color: var(--brand-primary-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  inset-inline-start: 0.75rem;
+}
+
+/* Container-aware responsive table wrapper */
+.pos-table-region {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.pos-table-region table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.pos-table-region thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
