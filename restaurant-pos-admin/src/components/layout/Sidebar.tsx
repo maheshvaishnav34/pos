@@ -3,8 +3,8 @@ import { cn } from '@/lib/cn.js';
 import { hasAnyPermission } from '@/lib/permissions.js';
 import { useAuthStore } from '@/stores/auth.store.js';
 import { useUiStore } from '@/stores/ui.store.js';
-import { ChefHat, ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { ChefHat, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useId, useMemo, useRef, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 
 function isPathMatch(pathname: string, target: string): boolean {
@@ -48,24 +48,6 @@ function SidebarContent({
     [user],
   );
 
-  const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({});
-
-  // Auto-expand whichever section matches the active route while keeping user toggles intact
-  useEffect(() => {
-    const activeItem = visibleItems.find((item) =>
-      isSectionRouteActive(location.pathname, item, getVisibleChildren(item, user)),
-    );
-    if (activeItem?.children?.length) {
-      setExpandedSections((prev) =>
-        prev[activeItem.id] === true ? prev : { ...prev, [activeItem.id]: true },
-      );
-    }
-  }, [location.pathname, visibleItems, user]);
-
-  const toggleSection = (sectionId: string, currentlyOpen: boolean) => {
-    setExpandedSections((prev) => ({ ...prev, [sectionId]: !currentlyOpen }));
-  };
-
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div
@@ -106,56 +88,30 @@ function SidebarContent({
             const visibleChildren = getVisibleChildren(item, user);
             const hasChildren = !collapsed && visibleChildren.length > 0;
             const isSectionActive = isSectionRouteActive(location.pathname, item, visibleChildren);
-            const isExpanded =
-              expandedSections[item.id] ?? isSectionActive;
             const submenuId = `${baseId}-submenu-${item.id}`;
 
             return (
               <li key={item.id}>
-                <div className="flex items-center gap-1">
-                  <NavLink
-                    to={item.to}
-                    end={hasChildren}
-                    onClick={onNavigate}
-                    title={collapsed ? item.label : undefined}
-                    className={({ isActive }) =>
-                      cn(
-                        'flex min-h-9 min-w-0 flex-1 items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-sm font-medium transition-colors',
-                        isActive || isSectionActive
-                          ? 'bg-[var(--brand-primary-soft)] font-semibold text-[var(--brand-primary)] ring-1 ring-[var(--brand-primary)]/20'
-                          : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-muted)] hover:text-[var(--ink-primary)]',
-                        collapsed && 'justify-center px-2',
-                      )
-                    }
-                  >
-                    <Icon className="size-4.5 shrink-0" aria-hidden="true" />
-                    {!collapsed ? <span className="truncate">{item.label}</span> : null}
-                  </NavLink>
+                <NavLink
+                  to={item.to}
+                  end={hasChildren}
+                  onClick={onNavigate}
+                  title={collapsed ? item.label : undefined}
+                  className={({ isActive }) =>
+                    cn(
+                      'flex min-h-9 min-w-0 items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-sm font-medium transition-colors',
+                      isActive || isSectionActive
+                        ? 'bg-[var(--brand-primary-soft)] font-semibold text-[var(--brand-primary)] ring-1 ring-[var(--brand-primary)]/20'
+                        : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-muted)] hover:text-[var(--ink-primary)]',
+                      collapsed && 'justify-center px-2',
+                    )
+                  }
+                >
+                  <Icon className="size-4.5 shrink-0" aria-hidden="true" />
+                  {!collapsed ? <span className="truncate">{item.label}</span> : null}
+                </NavLink>
 
-                  {hasChildren ? (
-                    <button
-                      type="button"
-                      onClick={() => toggleSection(item.id, isExpanded)}
-                      aria-expanded={isExpanded}
-                      aria-controls={submenuId}
-                      aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${item.label} menu`}
-                      className={cn(
-                        'inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--ink-primary)]',
-                        isSectionActive && 'text-[var(--brand-primary)]',
-                      )}
-                    >
-                      <ChevronDown
-                        className={cn(
-                          'size-3.5 transition-transform duration-150',
-                          isExpanded && 'rotate-180',
-                        )}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  ) : null}
-                </div>
-
-                {hasChildren && isExpanded ? (
+                {hasChildren && isSectionActive ? (
                   <ul
                     id={submenuId}
                     className="mt-1 ml-5 space-y-0.5 border-l border-[var(--border-subtle)] pl-2.5"

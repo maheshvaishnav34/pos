@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -104,28 +103,5 @@ describe('Sidebar navigation and fixed layout', () => {
       'aria-current',
       'page',
     );
-  });
-
-  it('allows expanding and collapsing sections via chevron toggle button', async () => {
-    const user = userEvent.setup();
-    render(
-      <MemoryRouter initialEntries={['/dashboard']}>
-        <Sidebar />
-      </MemoryRouter>,
-    );
-
-    expect(screen.queryByRole('link', { name: 'Sales Analytics' })).not.toBeInTheDocument();
-
-    const expandReportsBtn = screen.getByRole('button', {
-      name: /Expand Reports & Day-End menu/i,
-    });
-    await user.click(expandReportsBtn);
-    expect(screen.getByRole('link', { name: 'Sales Analytics' })).toBeInTheDocument();
-
-    const collapseReportsBtn = screen.getByRole('button', {
-      name: /Collapse Reports & Day-End menu/i,
-    });
-    await user.click(collapseReportsBtn);
-    expect(screen.queryByRole('link', { name: 'Sales Analytics' })).not.toBeInTheDocument();
   });
 });
