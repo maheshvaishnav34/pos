@@ -80,9 +80,9 @@ function SidebarContent({
 
       <nav
         aria-label="Primary"
-        className={cn('pos-sidebar-nav flex-1 px-2.5 py-3', !collapsed && '[scrollbar-gutter:stable]')}
+        className={cn('pos-sidebar-nav flex-1 px-3 py-4', !collapsed && '[scrollbar-gutter:stable]')}
       >
-        <ul className="space-y-0.5">
+        <ul className="space-y-1.5">
           {visibleItems.map((item) => {
             const Icon = item.icon;
             const visibleChildren = getVisibleChildren(item, user);
@@ -99,7 +99,7 @@ function SidebarContent({
                   title={collapsed ? item.label : undefined}
                   className={({ isActive }) =>
                     cn(
-                      'flex min-h-9 min-w-0 items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-sm font-medium transition-colors',
+                      'flex min-h-10 min-w-0 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
                       isActive || isSectionActive
                         ? 'bg-[var(--brand-primary-soft)] font-semibold text-[var(--brand-primary)] ring-1 ring-[var(--brand-primary)]/20'
                         : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-muted)] hover:text-[var(--ink-primary)]',
@@ -114,7 +114,7 @@ function SidebarContent({
                 {hasChildren && isSectionActive ? (
                   <ul
                     id={submenuId}
-                    className="mt-1 ml-5 space-y-0.5 border-l border-[var(--border-subtle)] pl-2.5"
+                    className="mt-1.5 ml-6 space-y-1 border-l border-[var(--border-subtle)] pl-3"
                   >
                     {visibleChildren.map((child) => {
                       const hasMoreSpecificSibling = visibleChildren.some(
