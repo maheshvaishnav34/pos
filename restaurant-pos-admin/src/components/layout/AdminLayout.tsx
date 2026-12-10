@@ -80,7 +80,7 @@ export function AdminLayout() {
   }, [outletId, setOnline]);
 
   return (
-    <div className="flex min-h-screen bg-[var(--surface-canvas)] text-[var(--ink-primary)]">
+    <div className="flex min-h-dvh bg-[var(--surface-canvas)] text-[var(--ink-primary)]">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

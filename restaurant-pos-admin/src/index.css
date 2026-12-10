@@ -113,3 +113,33 @@ dialog::backdrop {
   inset-block-start: 0;
   z-index: 1;
 }
+
+/* Fixed sidebar independent scroll region with stable gutter when expanded */
+.pos-sidebar-nav {
+  --sidebar-scroll-thumb: light-dark(#cbd5e1, #334155);
+  --sidebar-scroll-track: transparent;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sidebar-scroll-thumb) var(--sidebar-scroll-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .pos-sidebar-nav {
+    scrollbar-width: auto;
+  }
+
+  .pos-sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .pos-sidebar-nav::-webkit-scrollbar-thumb {
+    background: var(--sidebar-scroll-thumb);
+    border-radius: 9999px;
+  }
+
+  .pos-sidebar-nav::-webkit-scrollbar-track {
+    background: var(--sidebar-scroll-track);
+  }
+}
