@@ -13,12 +13,23 @@ export function createAdminSocket(namespace = ''): Socket {
       ? `${env.VITE_WS_URL.replace(/\/$/, '')}${normalizedNamespace}`
       : env.VITE_WS_URL;
 
-  return io(targetUrl, {
+  const isServerlessHost = /\.vercel\.app(?:[:/]|$)/i.test(env.VITE_WS_URL);
+
+  const socket = io(targetUrl, {
     autoConnect: false,
+    reconnection: !isServerlessHost,
     withCredentials: true,
     transports: ['websocket', 'polling'],
     auth: (cb) => {
       cb({ token: useAuthStore.getState().accessToken });
     },
   });
+
+  // Vercel serverless functions do not support persistent WebSocket upgrades;
+  // keep connect() a safe no-op to avoid repeated console connection errors.
+  if (isServerlessHost) {
+    socket.connect = () => socket;
+  }
+
+  return socket;
 }
