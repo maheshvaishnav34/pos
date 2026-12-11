@@ -119,7 +119,7 @@ export function CustomerDetailPage() {
           <TabsTrigger value="profile">Profile & Consents</TabsTrigger>
           <TabsTrigger value="loyalty">Loyalty Ledger</TabsTrigger>
           <TabsTrigger value="orders">
-            Visit Orders ({ordersQuery.data?.orders.length ?? 0})
+            Visit Orders ({ordersQuery.data?.orders?.length ?? 0})
           </TabsTrigger>
         </TabsList>
 
@@ -233,7 +233,7 @@ export function CustomerDetailPage() {
                 </div>
               </div>
             ))}
-            {loyaltyQuery.data?.ledger.length === 0 ? (
+            {(loyaltyQuery.data?.ledger?.length ?? 0) === 0 ? (
               <p className="text-xs text-[var(--ink-muted)]">No loyalty transactions yet.</p>
             ) : null}
           </div>
@@ -258,7 +258,7 @@ export function CustomerDetailPage() {
                 </div>
               </div>
             ))}
-            {(ordersQuery.data?.orders.length ?? 0) === 0 ? (
+            {(ordersQuery.data?.orders?.length ?? 0) === 0 ? (
               <p className="text-xs text-[var(--ink-muted)]">
                 No past orders linked to this guest.
               </p>
